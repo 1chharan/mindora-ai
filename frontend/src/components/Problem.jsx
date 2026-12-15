@@ -1,7 +1,9 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import {
+  LayoutGroup,
   motion,
   useInView,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -13,23 +15,29 @@ const NOTE_CARDS = [
     id: 'pdf',
     kind: 'PDF',
     title: 'OS_Unit3_Notes.pdf',
-    meta: '184 pages · Downloaded from portal',
+    meta: '184 pages · Downloaded',
     snippet: 'Virtual memory, page faults, and working-set rules.',
-    badgeClass: 'bg-[#EEF2FF] text-[#4338CA] border-[#5B4BFF]/25',
-    scatter: { x: -185, y: -96, rotate: -7 },
-    stack: { x: -20, y: -16, rotate: -3 },
-    drift: { x: 5, y: -6, duration: 4.4 },
+    cardTint: 'bg-[#FFFFFF] border-[#7C3AED]/20',
+    badgeClass: 'bg-[#F5F0FF] text-[#4C1D95] border-[#7C3AED]/25',
+    scatter: { x: -195, y: -90, rotate: -11 },
+    mobileSlide: { x: -20, y: 28, rotate: -3 },
+    stack: { x: -18, y: -14, rotate: -5 },
+    spreadRotate: -2.5,
+    drift: { x: 5, y: -6, duration: 4.6 },
     z: 1,
   },
   {
     id: 'photo',
     kind: 'Photo',
     title: 'Board_IMG_402.jpg',
-    meta: 'Blurry lecture whiteboard snap',
+    meta: 'Lecture whiteboard snap',
     snippet: 'Hand-drawn state diagram from Tuesday’s 9 AM class.',
-    badgeClass: 'bg-[#F0FDFA] text-[#0F524C] border-[#14B8A6]/35',
-    scatter: { x: 185, y: -102, rotate: 7 },
-    stack: { x: 18, y: -8, rotate: 2 },
+    cardTint: 'bg-[#F5F0FF] border-[#7C3AED]/25',
+    badgeClass: 'bg-[#FFFFFF] text-[#4C1D95] border-[#7C3AED]/30',
+    scatter: { x: 195, y: -95, rotate: 10 },
+    mobileSlide: { x: 20, y: 24, rotate: 3 },
+    stack: { x: 16, y: -8, rotate: 4 },
+    spreadRotate: 2,
     drift: { x: -5, y: 6, duration: 5.1 },
     z: 2,
   },
@@ -37,36 +45,45 @@ const NOTE_CARDS = [
     id: 'handwritten',
     kind: 'Handwritten page',
     title: 'Notebook_p12',
-    meta: 'Quick class margin notes',
+    meta: 'Quick margin notes',
     snippet: '“Ask sir why frame allocation drops below threshold.”',
-    badgeClass: 'bg-amber-50 text-amber-900 border-amber-300/60',
-    scatter: { x: -175, y: 98, rotate: 5 },
-    stack: { x: -10, y: 6, rotate: -1 },
-    drift: { x: 5, y: 6, duration: 4.8 },
+    cardTint: 'bg-[#FAF5FF] border-[#7C3AED]/20',
+    badgeClass: 'bg-[#EDE9FE] text-[#4C1D95] border-[#7C3AED]/30',
+    scatter: { x: -175, y: 88, rotate: 8 },
+    mobileSlide: { x: -16, y: 30, rotate: -2 },
+    stack: { x: -10, y: 6, rotate: -2.5 },
+    spreadRotate: -1.5,
+    drift: { x: 4, y: 6, duration: 4.8 },
     z: 3,
     lined: true,
   },
   {
     id: 'whatsapp',
     kind: 'WhatsApp forward',
-    title: '"imp ques unit 4 pdf??"',
-    meta: 'Forwarded 4 times in class group',
+    title: '“imp ques unit 4 pdf??”',
+    meta: 'Forwarded in class group',
     snippet: 'Buried under 90 messages before internals.',
-    badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-300/60',
-    scatter: { x: 180, y: 94, rotate: -6 },
-    stack: { x: 12, y: 14, rotate: 2 },
-    drift: { x: -5, y: -5, duration: 4.2 },
+    cardTint: 'bg-[#F3E8FF] border-[#7C3AED]/25',
+    badgeClass: 'bg-[#F5B301] text-[#16111F] border-[#F5B301]',
+    scatter: { x: 185, y: 84, rotate: -9 },
+    mobileSlide: { x: 16, y: 26, rotate: 2 },
+    stack: { x: 12, y: 12, rotate: 3 },
+    spreadRotate: 2,
+    drift: { x: -5, y: -5, duration: 4.3 },
     z: 4,
   },
   {
     id: 'slides',
     kind: 'Slides',
     title: 'Lecture_07_Deck.pptx',
-    meta: '68 slides · No search index',
+    meta: '68 slides · No index',
     snippet: 'Bullet points without derivations or page references.',
-    badgeClass: 'bg-slate-100 text-slate-800 border-slate-300/70',
-    scatter: { x: 0, y: -16, rotate: 2 },
-    stack: { x: 0, y: 0, rotate: 0 },
+    cardTint: 'bg-[#EDE9FE] border-[#7C3AED]/30',
+    badgeClass: 'bg-[#4C1D95] text-[#FFFFFF] border-[#4C1D95]',
+    scatter: { x: 0, y: -24, rotate: 5 },
+    mobileSlide: { x: 0, y: 22, rotate: 0 },
+    stack: { x: 0, y: 0, rotate: -0.5 },
+    spreadRotate: -1.5,
     drift: { x: 4, y: -6, duration: 5.4 },
     z: 5,
   },
@@ -90,70 +107,114 @@ const PAIN_POINTS = [
   },
 ];
 
-function FloatingNoteCard({ card, progress, staticMode }) {
-  const x = useTransform(progress, [0, 1], [card.scatter.x, card.stack.x]);
-  const y = useTransform(progress, [0, 1], [card.scatter.y, card.stack.y]);
-  const rotate = useTransform(
-    progress,
-    [0, 1],
-    [card.scatter.rotate, card.stack.rotate]
+const SPRING_TRANSITION = {
+  type: 'spring',
+  stiffness: 200,
+  damping: 24,
+};
+
+function CombinedNoteCard({
+  card,
+  index,
+  scrollProgress,
+  expanded,
+  stackReady,
+  isMobile,
+  shouldReduceMotion,
+  layoutTransition,
+}) {
+  // OUTER layer: strictly scroll-driven position & opacity (converges to 0 / 1 at stack formation)
+  const startX = isMobile ? card.mobileSlide.x : card.scatter.x;
+  const startY = isMobile ? card.mobileSlide.y : card.scatter.y;
+  const startRotate = isMobile ? card.mobileSlide.rotate : card.scatter.rotate;
+
+  const scrollX = useTransform(scrollProgress, [0, 0.9], [startX, 0]);
+  const scrollY = useTransform(scrollProgress, [0, 0.9], [startY, 0]);
+  const scrollRotate = useTransform(scrollProgress, [0, 0.9], [startRotate, 0]);
+  const scrollOpacity = useTransform(
+    scrollProgress,
+    [0, 0.35],
+    [isMobile ? 0 : 0.85, 1]
   );
 
+  const isStatic = Boolean(shouldReduceMotion);
+  const shouldDrift = !isStatic && !isMobile && !stackReady && !expanded;
+
   return (
+    // OUTER layer: strictly scroll-driven position (x, y, rotate, opacity)
     <motion.div
-      style={
-        staticMode
-          ? {
-              x: card.stack.x,
-              y: card.stack.y,
-              rotate: card.stack.rotate,
-              zIndex: card.z,
-            }
-          : { x, y, rotate, zIndex: card.z }
+      style={{
+        ...(isStatic
+          ? { opacity: 1 }
+          : {
+              x: scrollX,
+              y: scrollY,
+              rotate: scrollRotate,
+              opacity: scrollOpacity,
+            }),
+        zIndex: expanded ? index + 1 : card.z,
+      }}
+      className={
+        expanded
+          ? `min-w-0 lg:-mx-1.5 ${
+              index === NOTE_CARDS.length - 1
+                ? 'col-span-2 mx-auto w-full max-w-[230px] md:col-span-1 md:mx-0 md:max-w-none'
+                : ''
+            }`
+          : 'col-start-1 row-start-1 w-[270px] justify-self-center self-center sm:w-[310px]'
       }
-      className="absolute left-1/2 top-1/2 w-[270px] -translate-x-1/2 -translate-y-1/2 lg:w-[310px]"
     >
+      {/* INNER layer: click-expand offsets, layout spring, and gentle ambient drift while scattered */}
       <motion.div
+        layout={!isStatic}
+        initial={false}
         animate={
-          staticMode
-            ? undefined
+          shouldDrift
+            ? {
+                x: [card.stack.x, card.stack.x + card.drift.x, card.stack.x],
+                y: [card.stack.y, card.stack.y + card.drift.y, card.stack.y],
+                rotate: card.stack.rotate,
+              }
             : {
-                x: [0, card.drift.x, 0],
-                y: [0, card.drift.y, 0],
+                x: expanded ? 0 : card.stack.x,
+                y: expanded ? 0 : card.stack.y,
+                rotate: expanded ? card.spreadRotate : card.stack.rotate,
               }
         }
         transition={
-          staticMode
-            ? undefined
-            : {
+          shouldDrift
+            ? {
                 duration: card.drift.duration,
                 repeat: Infinity,
                 ease: 'easeInOut',
               }
+            : layoutTransition
         }
-        className="rounded-2xl border border-gray-200 bg-white p-5 shadow-[0_18px_40px_-14px_rgba(15,11,46,0.16)]"
+        className={`flex h-full min-h-[210px] flex-col justify-between rounded-2xl border p-4 shadow-[0_18px_40px_-14px_rgba(76,29,149,0.14)] transition-shadow group-hover:shadow-[0_24px_48px_-14px_rgba(124,58,237,0.25)] sm:p-5 ${card.cardTint}`}
       >
-        <span
-          className={`inline-block rounded-xl border px-2.5 py-0.5 text-xs font-semibold ${card.badgeClass}`}
-        >
-          {card.kind}
-        </span>
-        <p className="mt-2.5 text-base font-bold leading-snug text-[#111827]">
-          {card.title}
-        </p>
-        <p className="mt-1 text-xs font-medium text-[#4B5563]">{card.meta}</p>
-        <p className="mt-2 text-sm leading-snug text-[#4B5563]">
-          {card.snippet}
-        </p>
+        <div>
+          <span
+            className={`inline-block rounded-xl border px-2.5 py-0.5 text-[11px] font-semibold sm:text-xs ${card.badgeClass}`}
+          >
+            {card.kind}
+          </span>
+          <p className="mt-2.5 break-words text-sm font-bold leading-snug text-[#16111F] sm:text-base">
+            {card.title}
+          </p>
+          <p className="mt-1 text-[13px] font-medium text-[#4B4458]">{card.meta}</p>
+          <p className="mt-2 text-[13px] leading-relaxed text-[#4B4458] sm:text-sm">
+            {card.snippet}
+          </p>
+        </div>
         <div className="mt-3 space-y-1.5" aria-hidden="true">
           <div
             className={`h-1.5 w-full rounded-full ${
-              card.lined ? 'bg-amber-200/80' : 'bg-gray-100'
+              card.lined ? 'bg-[#F5B301]/40' : 'bg-[#7C3AED]/15'
             }`}
           />
           <div
             className={`h-1.5 w-3/4 rounded-full ${
-              card.lined ? 'bg-amber-200/60' : 'bg-gray-100'
+              card.lined ? 'bg-[#F5B301]/25' : 'bg-[#7C3AED]/10'
             }`}
           />
         </div>
@@ -165,124 +226,173 @@ function FloatingNoteCard({ card, progress, staticMode }) {
 export default function Problem() {
   const shouldReduceMotion = useReducedMotion();
   const isMobile = useIsMobile();
-  const stackRef = useRef(null);
+  const stageRef = useRef(null);
   const painRef = useRef(null);
-  const painInView = useInView(painRef, { once: true, amount: 0.2 });
+
+  const [expanded, setExpanded] = useState(false);
+  const [scrollComplete, setScrollComplete] = useState(false);
 
   const { scrollYProgress } = useScroll({
-    target: stackRef,
-    offset: ['start 85%', 'center 45%'],
+    target: stageRef,
+    offset: ['start 88%', 'center 58%'],
   });
 
-  const staticStage = Boolean(shouldReduceMotion);
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const ready = latest >= 0.9;
+    setScrollComplete((prev) => (prev === ready ? prev : ready));
+    if (!ready) {
+      setExpanded((prev) => (prev ? false : prev));
+    }
+  });
+
+  const painInView = useInView(painRef, {
+    once: false,
+    amount: 0.25,
+    margin: '-40px 0px',
+  });
+
+  const stackReady = Boolean(shouldReduceMotion) || scrollComplete;
+  const layoutTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : SPRING_TRANSITION;
+
+  const handleToggle = () => {
+    if (!stackReady) return;
+    setExpanded((prev) => !prev);
+  };
 
   return (
     <section
       id="problem"
-      className="overflow-x-clip bg-[#FAFAFF] py-16 sm:py-24"
+      className="overflow-x-clip bg-[#FFFFFF] py-16 sm:py-24"
       aria-labelledby="problem-heading"
     >
       <div className="mx-auto max-w-[1100px] px-5 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-2xl border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#4B5563] shadow-xs">
+          <span className="inline-flex items-center gap-2 rounded-2xl border border-[#7C3AED]/20 bg-[#F5F0FF] px-3.5 py-1.5 text-xs font-semibold text-[#4C1D95]">
             The problem
           </span>
           <h2
             id="problem-heading"
-            className="mt-4 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl"
+            className="mt-4 text-3xl font-semibold leading-[1.15] tracking-[-0.01em] text-[#16111F] sm:text-4xl"
           >
             Notes everywhere. Answers nowhere.
           </h2>
-          <p className="mt-3 text-base text-[#4B5563] sm:text-lg">
+          <p className="mt-3 text-base text-[#5B556B] sm:text-lg">
             Your study material is split across files and chats — finding one
             clear explanation shouldn’t take half the night.
           </p>
         </div>
 
-        {/* Desktop scroll-converging note cards; mobile uses a larger readable stack */}
-        <div ref={stackRef} className="mt-10 sm:mt-14">
-          {isMobile ? (
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto grid max-w-md grid-cols-1 gap-3"
-            >
-              {NOTE_CARDS.map((card) => (
-                <div
-                  key={card.id}
-                  className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="text-base font-bold leading-snug text-[#111827]">
-                      {card.title}
-                    </p>
-                    <span
-                      className={`shrink-0 rounded-xl border px-2.5 py-0.5 text-xs font-semibold ${card.badgeClass}`}
-                    >
-                      {card.kind}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs font-medium text-[#4B5563]">
-                    {card.meta}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-snug text-[#4B5563]">
-                    {card.snippet}
-                  </p>
-                </div>
-              ))}
-            </motion.div>
-          ) : (
-            <div
-              className="relative mx-auto h-[440px] max-w-[960px] lg:h-[460px]"
-              aria-label="Five scattered study formats moving together into one stack"
-            >
-              {NOTE_CARDS.map((card) => (
-                <FloatingNoteCard
-                  key={card.id}
-                  card={card}
-                  progress={scrollYProgress}
-                  staticMode={staticStage}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* 3 short pain points */}
-        <div
-          ref={painRef}
-          className="mt-10 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-3"
-        >
-          {PAIN_POINTS.map((item, idx) => (
-            <motion.article
-              key={item.title}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={
-                shouldReduceMotion || painInView
-                  ? { opacity: 1, y: 0 }
-                  : { opacity: 0, y: 20 }
+        <LayoutGroup id="problem-notes-group">
+          <motion.div
+            ref={stageRef}
+            layout={!shouldReduceMotion}
+            transition={layoutTransition}
+            className="mt-10 flex flex-col items-center sm:mt-14"
+          >
+            <motion.button
+              type="button"
+              layout={!shouldReduceMotion}
+              transition={layoutTransition}
+              onClick={handleToggle}
+              tabIndex={stackReady ? 0 : -1}
+              aria-disabled={!stackReady}
+              aria-expanded={expanded}
+              aria-label={
+                expanded ? 'Stack notes back together' : 'Spread out my notes'
               }
-              transition={{
-                duration: 0.45,
-                delay: shouldReduceMotion ? 0 : idx * 0.09,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="rounded-2xl border border-gray-200 bg-white p-6 shadow-[0_12px_30px_-16px_rgba(15,11,46,0.12)]"
+              whileHover={
+                stackReady && !expanded && !shouldReduceMotion
+                  ? { y: -6 }
+                  : undefined
+              }
+              className={`group rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] ${
+                stackReady
+                  ? 'pointer-events-auto cursor-pointer'
+                  : 'pointer-events-none cursor-default'
+              } ${expanded ? 'w-full' : 'w-full max-w-[330px]'}`}
             >
-              <div className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#5B4BFF]/10 text-sm font-bold text-[#4338CA]">
-                0{idx + 1}
-              </div>
-              <h3 className="mt-4 text-lg font-bold text-[#111827]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                {item.description}
-              </p>
-            </motion.article>
-          ))}
-        </div>
+              <motion.div
+                layout={!shouldReduceMotion}
+                transition={layoutTransition}
+                className={
+                  expanded
+                    ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:px-2'
+                    : 'grid min-h-[270px] grid-cols-1 place-items-center py-4 sm:min-h-[300px]'
+                }
+              >
+                {NOTE_CARDS.map((card, index) => (
+                  <CombinedNoteCard
+                    key={card.id}
+                    card={card}
+                    index={index}
+                    scrollProgress={scrollYProgress}
+                    expanded={expanded}
+                    stackReady={stackReady}
+                    isMobile={isMobile}
+                    shouldReduceMotion={Boolean(shouldReduceMotion)}
+                    layoutTransition={layoutTransition}
+                  />
+                ))}
+              </motion.div>
+            </motion.button>
+
+            <motion.p
+              layout={!shouldReduceMotion}
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: stackReady ? 1 : 0 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.25, ease: [0.22, 1, 0.36, 1] }
+              }
+              aria-hidden={!stackReady}
+              className="mt-5 text-[13px] font-semibold text-[#4B4458]"
+            >
+              {expanded
+                ? 'Click to stack them again'
+                : 'Click to spread your notes'}
+            </motion.p>
+          </motion.div>
+
+          {/* 3 short pain points */}
+          <motion.div
+            ref={painRef}
+            layout={!shouldReduceMotion}
+            transition={layoutTransition}
+            className="mt-10 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-3"
+          >
+            {PAIN_POINTS.map((item, idx) => (
+              <motion.article
+                key={item.title}
+                layout={!shouldReduceMotion}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                animate={
+                  shouldReduceMotion || painInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 20 }
+                }
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.45,
+                  delay: shouldReduceMotion ? 0 : idx * 0.09,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="rounded-2xl border border-[#4C1D95]/12 border-t-2 border-t-[#7C3AED] bg-[#FFFFFF] p-6 shadow-[0_12px_30px_-16px_rgba(76,29,149,0.14)]"
+              >
+                <div className="font-heading inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F5F0FF] text-sm font-bold text-[#4C1D95]">
+                  0{idx + 1}
+                </div>
+                <h3 className="mt-4 text-lg font-semibold leading-[1.2] tracking-[-0.01em] text-[#16111F]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#5B556B]">
+                  {item.description}
+                </p>
+              </motion.article>
+            ))}
+          </motion.div>
+        </LayoutGroup>
       </div>
     </section>
   );

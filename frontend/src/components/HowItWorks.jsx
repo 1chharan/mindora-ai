@@ -49,18 +49,18 @@ function PdfIcon({ className = 'h-9 w-8' }) {
     >
       <path
         d="M6 2h16l10 10v24a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"
-        fill="#EEF2FF"
-        stroke="#5B4BFF"
+        fill="#F5F0FF"
+        stroke="#7C3AED"
         strokeWidth="1.75"
       />
       <path
         d="M22 2v8a2 2 0 0 0 2 2h8"
-        stroke="#5B4BFF"
+        stroke="#7C3AED"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <rect x="6" y="21" width="24" height="12" rx="3" fill="#5B4BFF" />
+      <rect x="6" y="21" width="24" height="12" rx="3" fill="#4C1D95" />
       <text
         x="18"
         y="30"
@@ -68,7 +68,7 @@ function PdfIcon({ className = 'h-9 w-8' }) {
         fill="#FFFFFF"
         fontSize="8"
         fontWeight="700"
-        fontFamily="Plus Jakarta Sans, sans-serif"
+        fontFamily="Inter Variable, system-ui, sans-serif"
       >
         PDF
       </text>
@@ -120,7 +120,7 @@ function PinnedDesktopStage() {
   }, [activeStep, typedCount]);
 
   const typingDone = typedCount >= QUESTION_TEXT.length;
-  const showTealGlow = activeStep >= 2 && typingDone;
+  const showGoldGlow = activeStep >= 2 && typingDone;
 
   // Step 1 shows ONE unified PDF page card; Step 2 transitions into 3 chunks
   const singlePageOpacity = useTransform(scrollYProgress, [0.18, 0.28], [1, 0]);
@@ -155,14 +155,14 @@ function PinnedDesktopStage() {
             {/* Left column: step indicator, title, caption */}
             <div className="min-w-0 lg:col-span-5">
               <div>
-                <span className="inline-flex items-center rounded-2xl border border-[#14B8A6]/40 bg-[#F0FDFA] px-3 py-1 text-xs font-semibold text-[#0F524C]">
+                <span className="inline-flex items-center rounded-2xl border border-[#7C3AED]/25 bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#4C1D95]">
                   How it works · Preview
                 </span>
               </div>
 
               <h2
                 id="how-it-works-heading"
-                className="mt-4 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl"
+                className="mt-4 text-3xl font-semibold leading-[1.15] tracking-[-0.01em] text-[#16111F] sm:text-4xl"
               >
                 From PDF upload to cited answer
               </h2>
@@ -173,25 +173,27 @@ function PinnedDesktopStage() {
                   return (
                     <li
                       key={step.title}
-                      className={`rounded-2xl border p-4 transition-colors ${
+                      className={`rounded-2xl border p-4 transition-all ${
                         isActive
-                          ? 'border-[#5B4BFF]/40 bg-white shadow-[0_14px_32px_-16px_rgba(91,75,255,0.28)]'
-                          : 'border-gray-200/70 bg-white/60'
+                          ? 'border-[#7C3AED]/55 bg-[#FFFFFF] shadow-[0_14px_34px_-14px_rgba(124,58,237,0.35)]'
+                          : 'border-[#7C3AED]/12 bg-[#FFFFFF]/75'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-[#111827]">
+                        <span className="text-sm font-bold text-[#16111F]">
                           {index + 1}. {step.title}
                         </span>
                         <span
-                          className={`text-xs font-semibold ${
-                            isActive ? 'text-[#5B4BFF]' : 'text-[#4B5563]'
+                          className={`rounded-xl px-2.5 py-0.5 text-xs font-bold ${
+                            isActive
+                              ? 'bg-[#7C3AED] text-[#FFFFFF]'
+                              : 'bg-[#F5F0FF] text-[#5B556B]'
                           }`}
                         >
                           {step.number}
                         </span>
                       </div>
-                      <p className="mt-1 text-sm text-[#4B5563]">
+                      <p className="mt-1 text-sm text-[#5B556B]">
                         {step.caption}
                       </p>
                     </li>
@@ -202,15 +204,15 @@ function PinnedDesktopStage() {
 
             {/* Right column: CSS/HTML animated visual stage */}
             <div className="min-w-0 lg:col-span-7">
-              <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 shadow-[0_24px_60px_-20px_rgba(15,11,46,0.14)] sm:p-6">
-                <div className="flex items-center justify-between gap-3 border-b border-gray-100 pb-3.5">
+              <div className="w-full rounded-2xl border border-[#7C3AED]/15 bg-[#FFFFFF] p-5 shadow-[0_24px_60px_-20px_rgba(76,29,149,0.16)] sm:p-6">
+                <div className="flex items-center justify-between gap-3 border-b border-[#F5F0FF] pb-3.5">
                   <div className="flex min-w-0 items-center gap-3">
                     <PdfIcon className="h-9 w-8 shrink-0" />
-                    <span className="truncate text-sm font-bold text-[#111827]">
+                    <span className="truncate text-sm font-bold text-[#16111F]">
                       OS_Unit3_Notes.pdf
                     </span>
                   </div>
-                  <span className="shrink-0 text-xs font-semibold text-[#4B5563]">
+                  <span className="shrink-0 text-xs font-semibold text-[#5B556B]">
                     Step {STEPS[activeStep].number}
                   </span>
                 </div>
@@ -220,32 +222,32 @@ function PinnedDesktopStage() {
                   {/* Step 1: ONE PDF page card */}
                   <motion.div
                     style={{ opacity: singlePageOpacity, scale: singlePageScale }}
-                    className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-[#5B4BFF]/25 bg-[#FAFAFF] p-5"
+                    className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-[#7C3AED]/25 bg-[#F5F0FF]/55 p-5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <PdfIcon className="h-11 w-9 shrink-0" />
                         <div>
-                          <p className="text-sm font-bold text-[#111827]">
+                          <p className="text-sm font-bold text-[#16111F]">
                             OS_Unit3_Notes.pdf
                           </p>
-                          <p className="text-xs font-medium text-[#4B5563]">
+                          <p className="text-[13px] font-medium text-[#4B4458]">
                             Unit 3 · Virtual Memory &amp; Paging
                           </p>
                         </div>
                       </div>
-                      <span className="rounded-xl bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#4338CA]">
+                      <span className="rounded-xl bg-[#F5F0FF] px-2.5 py-1 text-[11px] font-semibold text-[#4C1D95]">
                         Uploaded PDF
                       </span>
                     </div>
 
                     <div className="mt-4 space-y-2.5" aria-hidden="true">
-                      <div className="h-2.5 w-2/3 rounded-full bg-gray-200" />
-                      <div className="h-2 w-full rounded-full bg-gray-200/80" />
-                      <div className="h-2 w-11/12 rounded-full bg-gray-200/80" />
-                      <div className="h-2 w-4/5 rounded-full bg-gray-200/70" />
-                      <div className="h-2 w-5/6 rounded-full bg-gray-200/70" />
-                      <div className="h-2 w-3/5 rounded-full bg-gray-200/60" />
+                      <div className="h-2.5 w-2/3 rounded-full bg-[#7C3AED]/20" />
+                      <div className="h-2 w-full rounded-full bg-[#7C3AED]/15" />
+                      <div className="h-2 w-11/12 rounded-full bg-[#7C3AED]/15" />
+                      <div className="h-2 w-4/5 rounded-full bg-[#7C3AED]/10" />
+                      <div className="h-2 w-5/6 rounded-full bg-[#7C3AED]/10" />
+                      <div className="h-2 w-3/5 rounded-full bg-[#7C3AED]/10" />
                     </div>
                   </motion.div>
 
@@ -261,22 +263,22 @@ function PinnedDesktopStage() {
                           y: chunkYs[i],
                           opacity: chunk.match ? 1 : nonMatchChunkOpacity,
                         }}
-                        className="relative rounded-2xl border border-[#5B4BFF]/30 bg-[#FAFAFF] p-3.5"
+                        className="relative rounded-2xl border border-[#7C3AED]/25 bg-[#F5F0FF]/45 p-3.5"
                       >
                         {chunk.match && (
                           <motion.div
                             initial={false}
-                            animate={{ opacity: showTealGlow ? 1 : 0 }}
+                            animate={{ opacity: showGoldGlow ? 1 : 0 }}
                             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                            className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-[#14B8A6] bg-[#14B8A6]/10 shadow-[0_0_24px_-4px_rgba(20,184,166,0.45)]"
+                            className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-[#F5B301] bg-[#FFF4CC]/75 shadow-[0_0_26px_-4px_rgba(245,179,1,0.55)]"
                             aria-hidden="true"
                           />
                         )}
                         <div className="relative flex items-center justify-between gap-3">
-                          <span className="text-xs font-semibold text-[#111827]">
+                          <span className="text-xs font-semibold text-[#16111F]">
                             {chunk.label}
                           </span>
-                          <span className="shrink-0 rounded-xl bg-white px-2 py-0.5 text-[11px] font-semibold text-[#4B5563] ring-1 ring-gray-200">
+                          <span className="shrink-0 rounded-xl bg-[#FFFFFF] px-2.5 py-0.5 text-[13px] font-semibold text-[#4B4458] ring-1 ring-[#7C3AED]/15">
                             Chunk {i + 1}
                           </span>
                         </div>
@@ -284,12 +286,12 @@ function PinnedDesktopStage() {
                           className="relative mt-2 space-y-1.5"
                           aria-hidden="true"
                         >
-                          <div className="h-1.5 w-full rounded-full bg-gray-200/80" />
-                          <div className="h-1.5 w-4/5 rounded-full bg-gray-200/60" />
+                          <div className="h-1.5 w-full rounded-full bg-[#7C3AED]/15" />
+                          <div className="h-1.5 w-4/5 rounded-full bg-[#7C3AED]/10" />
                         </div>
                       </motion.div>
                     ))}
-                    <p className="pt-2 text-xs font-medium text-[#4B5563]">
+                    <p className="pt-2 text-[13px] font-medium text-[#4B4458]">
                       3 chunks created, each linked to its page.
                     </p>
                   </motion.div>
@@ -298,17 +300,16 @@ function PinnedDesktopStage() {
                 {/* Step 3: Question typing bar */}
                 <motion.div
                   style={{ opacity: chatBarOpacity, y: chatBarY }}
-                  className="mt-5 rounded-2xl border border-[#5B4BFF]/30 bg-[#FAFAFF] p-3.5"
+                  className="mt-5 rounded-2xl border border-[#7C3AED]/30 bg-[#F5F0FF]/55 p-3.5"
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#4338CA]">
+                  <div className="text-xs font-semibold text-[#4C1D95]">
                     <span>Student question</span>
-                    {activeStep === 2 && <span>Step 3/4</span>}
                   </div>
-                  <p className="mt-2 min-h-[1.25rem] text-sm font-medium text-[#111827]">
+                  <p className="mt-2 min-h-[1.25rem] text-sm font-medium text-[#16111F]">
                     {QUESTION_TEXT.slice(0, typedCount)}
                     {activeStep === 2 && !typingDone && (
                       <span
-                        className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-[#5B4BFF]"
+                        className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-[#7C3AED]"
                         aria-hidden="true"
                       />
                     )}
@@ -318,21 +319,21 @@ function PinnedDesktopStage() {
                 {/* Step 4: Answer with Source tag */}
                 <motion.div
                   style={{ opacity: answerOpacity, y: answerY }}
-                  className="mt-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
+                  className="mt-4 rounded-2xl border border-[#7C3AED]/15 bg-[#FFFFFF] p-4 shadow-sm"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#5B4BFF]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#4C1D95]">
                       Mindora preview
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-2xl border border-[#14B8A6]/45 bg-[#F0FDFA] px-3 py-1 text-xs font-semibold text-[#0F524C]">
+                    <span className="inline-flex items-center gap-1.5 rounded-2xl bg-[#F5B301] px-3 py-1 text-xs font-semibold text-[#16111F]">
                       <span
-                        className="h-1.5 w-1.5 rounded-full bg-[#14B8A6]"
+                        className="h-1.5 w-1.5 rounded-full bg-[#16111F]"
                         aria-hidden="true"
                       />
                       Source: Unit 3, p.14
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#5B556B]">
                     It tracks the active pages each process needs in a recent
                     window and suspends a process if total working-set demand
                     exceeds available frames.
@@ -351,12 +352,12 @@ function StaticOrMobileSteps({ shouldReduceMotion }) {
   return (
     <div className="mx-auto max-w-[1100px] px-5 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-2xl text-center">
-        <span className="inline-flex items-center rounded-2xl border border-[#14B8A6]/40 bg-[#F0FDFA] px-3.5 py-1.5 text-xs font-semibold text-[#0F524C]">
+        <span className="inline-flex items-center rounded-2xl border border-[#7C3AED]/25 bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[#4C1D95]">
           How it works · Preview
         </span>
         <h2
           id="how-it-works-heading"
-          className="mt-4 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl"
+          className="mt-4 text-3xl font-semibold leading-[1.15] tracking-[-0.01em] text-[#16111F] sm:text-4xl"
         >
           From PDF upload to cited answer
         </h2>
@@ -374,37 +375,37 @@ function StaticOrMobileSteps({ shouldReduceMotion }) {
               delay: shouldReduceMotion ? 0 : index * 0.07,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="min-w-0 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+            className="min-w-0 rounded-2xl border border-[#7C3AED]/15 bg-[#FFFFFF] p-5 shadow-sm"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-base font-bold text-[#111827]">
+              <span className="text-base font-bold text-[#16111F]">
                 {step.title}
               </span>
-              <span className="rounded-2xl bg-[#5B4BFF]/10 px-2.5 py-0.5 text-xs font-bold text-[#4338CA]">
+              <span className="rounded-2xl bg-[#F5F0FF] px-2.5 py-0.5 text-xs font-bold text-[#4C1D95]">
                 {step.number}
               </span>
             </div>
-            <p className="mt-2 text-sm text-[#4B5563]">{step.caption}</p>
+            <p className="mt-2 text-sm text-[#5B556B]">{step.caption}</p>
 
             {/* Step-specific mini HTML/CSS visual */}
-            <div className="mt-4 rounded-2xl border border-gray-200/80 bg-[#FAFAFF] p-3.5">
+            <div className="mt-4 rounded-2xl border border-[#7C3AED]/15 bg-[#F5F0FF]/55 p-3.5">
               {index === 0 && (
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
                     <PdfIcon className="h-10 w-8 shrink-0" />
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-[#111827]">
+                      <p className="truncate text-xs font-bold text-[#16111F]">
                         OS_Unit3_Notes.pdf
                       </p>
-                      <p className="text-xs text-[#4B5563]">
+                      <p className="text-[13px] text-[#4B4458]">
                         Unit 3 · Virtual Memory &amp; Paging
                       </p>
                     </div>
                   </div>
                   <div className="space-y-1.5" aria-hidden="true">
-                    <div className="h-1.5 w-full rounded-full bg-gray-200" />
-                    <div className="h-1.5 w-5/6 rounded-full bg-gray-200/80" />
-                    <div className="h-1.5 w-2/3 rounded-full bg-gray-200/70" />
+                    <div className="h-1.5 w-full rounded-full bg-[#7C3AED]/20" />
+                    <div className="h-1.5 w-5/6 rounded-full bg-[#7C3AED]/15" />
+                    <div className="h-1.5 w-2/3 rounded-full bg-[#7C3AED]/10" />
                   </div>
                 </div>
               )}
@@ -413,35 +414,35 @@ function StaticOrMobileSteps({ shouldReduceMotion }) {
                   {CHUNKS.map((chunk) => (
                     <div
                       key={chunk.id}
-                      className="rounded-xl border border-[#5B4BFF]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#111827]"
+                      className="rounded-xl border border-[#7C3AED]/25 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#16111F]"
                     >
                       {chunk.label}
                     </div>
                   ))}
-                  <p className="pt-1 text-xs font-medium text-[#4B5563]">
+                  <p className="pt-1 text-[13px] font-medium text-[#4B4458]">
                     3 chunks created, each linked to its page.
                   </p>
                 </div>
               )}
               {index === 2 && (
                 <div className="space-y-2">
-                  <p className="rounded-xl border border-[#5B4BFF]/30 bg-white px-3 py-2 text-xs font-medium text-[#111827]">
+                  <p className="rounded-xl border border-[#7C3AED]/25 bg-[#FFFFFF] px-3 py-2 text-xs font-medium text-[#16111F]">
                     “{QUESTION_TEXT}”
                   </p>
-                  <div className="rounded-xl border-2 border-[#14B8A6] bg-[#F0FDFA] px-3 py-1.5 text-xs font-semibold text-[#0F524C]">
+                  <div className="rounded-xl border-2 border-[#F5B301] bg-[#FFF4CC] px-3 py-1.5 text-xs font-semibold text-[#16111F]">
                     Matched: p.14 · Working-set model
                   </div>
                 </div>
               )}
               {index === 3 && (
                 <div className="space-y-2">
-                  <p className="text-xs leading-relaxed text-[#4B5563]">
+                  <p className="text-[13px] leading-relaxed text-[#4B4458]">
                     Tracks active pages over a window and allocates frames only
                     when total demand fits memory.
                   </p>
-                  <span className="inline-flex items-center gap-1.5 rounded-2xl border border-[#14B8A6]/45 bg-[#F0FDFA] px-2.5 py-1 text-xs font-semibold text-[#0F524C]">
+                  <span className="inline-flex items-center gap-1.5 rounded-2xl bg-[#F5B301] px-2.5 py-1 text-xs font-semibold text-[#16111F]">
                     <span
-                      className="h-1.5 w-1.5 rounded-full bg-[#14B8A6]"
+                      className="h-1.5 w-1.5 rounded-full bg-[#16111F]"
                       aria-hidden="true"
                     />
                     Source: Unit 3, p.14
@@ -463,7 +464,7 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="bg-[#FAFAFF]"
+      className="bg-[#F5F0FF]"
       aria-labelledby="how-it-works-heading"
     >
       {isMobile || shouldReduceMotion ? (

@@ -4,26 +4,36 @@ import { motion, useInView, useReducedMotion } from 'motion/react';
 export default function WhyMindora() {
   const shouldReduceMotion = useReducedMotion();
   const cardsRef = useRef(null);
-  const inView = useInView(cardsRef, { once: true, amount: 0.25 });
+  const inView = useInView(cardsRef, {
+    once: false,
+    amount: 0.25,
+    margin: '-40px 0px',
+  });
 
   return (
     <section
       id="why-mindora"
-      className="bg-[#0F0B2E] py-20 text-white sm:py-28"
+      className="relative overflow-hidden bg-[#0B0714] py-20 text-[#FFFFFF] sm:py-28"
       aria-labelledby="why-mindora-heading"
     >
-      <div className="mx-auto max-w-[1100px] px-5 sm:px-6">
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7C3AED]/20 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-[1100px] px-5 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-2xl border border-[#14B8A6]/40 bg-[#14B8A6]/15 px-3.5 py-1.5 text-xs font-semibold text-[#5EEAD4]">
+          <span className="inline-flex items-center gap-2 rounded-2xl border border-[#F5B301]/60 bg-[#FFF4CC] px-3.5 py-1.5 text-xs font-semibold text-[#16111F]">
+            <span className="h-2 w-2 rounded-full bg-[#F5B301]" aria-hidden="true" />
             Why Mindora · Example comparison
           </span>
           <h2
             id="why-mindora-heading"
-            className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+            className="mt-4 text-3xl font-semibold leading-[1.15] tracking-[-0.01em] text-[#FFFFFF] sm:text-4xl"
           >
             Answers from your notes, not from guesses.
           </h2>
-          <p className="mt-3 text-base text-gray-300 sm:text-lg">
+          <p className="mt-3 text-base text-[#D6CFE6] sm:text-lg">
             See the difference between generic internet search results and an
             answer grounded directly in your uploaded study PDFs.
           </p>
@@ -42,23 +52,23 @@ export default function WhyMindora() {
                 : { opacity: 0, y: 20 }
             }
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.04] p-6 text-gray-300"
+            className="flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.04] p-6 text-[#D6CFE6]"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-bold text-gray-200">
+                <h3 className="text-base font-semibold leading-[1.2] tracking-[-0.01em] text-[#FFFFFF]">
                   A random internet answer
                 </h3>
-                <span className="rounded-2xl border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-gray-300">
+                <span className="rounded-2xl border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-[#D6CFE6]">
                   No source
                 </span>
               </div>
 
-              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#D6CFE6]/80">
                 Example · Generic web result
               </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-gray-300">
+              <p className="mt-4 text-sm leading-relaxed text-[#D6CFE6]">
                 “Thrashing usually means your computer is slowing down because
                 too many apps are open at once. Try closing unused browser tabs,
                 restarting your laptop, or upgrading your RAM for smoother
@@ -66,12 +76,12 @@ export default function WhyMindora() {
               </p>
             </div>
 
-            <div className="mt-6 border-t border-white/10 pt-4 text-xs text-gray-400">
+            <div className="mt-6 border-t border-white/10 pt-4 text-xs text-[#D6CFE6]/80">
               No unit or page citation · Misses exam definitions
             </div>
           </motion.article>
 
-          {/* Right card: Mindora answer (specific, animated yellow marker highlight, source tag) */}
+          {/* Right card: Mindora answer (specific, animated gold-soft marker highlight, gold source tag) */}
           <motion.article
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={
@@ -84,23 +94,23 @@ export default function WhyMindora() {
               delay: shouldReduceMotion ? 0 : 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex flex-col justify-between rounded-2xl border border-[#14B8A6]/45 bg-white p-6 text-[#111827] shadow-[0_24px_60px_-20px_rgba(20,184,166,0.35)]"
+            className="flex flex-col justify-between rounded-2xl border border-[#F5B301]/65 bg-[#FFFFFF] p-6 text-[#16111F] shadow-[0_24px_60px_-20px_rgba(124,58,237,0.45)]"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-bold text-[#111827]">
+                <h3 className="text-base font-semibold leading-[1.2] tracking-[-0.01em] text-[#16111F]">
                   A Mindora answer
                 </h3>
-                <span className="rounded-2xl border border-[#5B4BFF]/25 bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#4338CA]">
+                <span className="rounded-2xl border border-[#7C3AED]/25 bg-[#F5F0FF] px-3 py-1 text-xs font-semibold text-[#4C1D95]">
                   Example · Coming soon
                 </span>
               </div>
 
-              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#4338CA]">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#4C1D95]">
                 Grounded in OS_Unit3_Notes.pdf
               </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#111827]">
+              <p className="mt-4 text-sm leading-relaxed text-[#16111F]">
                 “Thrashing occurs when a process spends more time paging than
                 executing.”
               </p>
@@ -121,9 +131,9 @@ export default function WhyMindora() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   style={{ originX: 0 }}
-                  className="absolute inset-0 rounded-xl bg-[#FEF08A]"
+                  className="absolute inset-0 rounded-xl bg-[#FFF4CC]"
                 />
-                <p className="relative text-sm font-semibold leading-relaxed text-[#111827]">
+                <p className="relative text-sm font-semibold leading-relaxed text-[#16111F]">
                   The working-set model tracks the pages used in the last Δ
                   references and allocates frames only if total demand D fits
                   available memory m.
@@ -131,15 +141,15 @@ export default function WhyMindora() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-4">
-              <span className="inline-flex items-center gap-1.5 rounded-2xl border border-[#14B8A6]/45 bg-[#F0FDFA] px-3 py-1 text-xs font-semibold text-[#0F524C]">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#F5F0FF] pt-4">
+              <span className="inline-flex items-center gap-1.5 rounded-2xl bg-[#F5B301] px-3 py-1 text-xs font-semibold text-[#16111F]">
                 <span
-                  className="h-1.5 w-1.5 rounded-full bg-[#14B8A6]"
+                  className="h-1.5 w-1.5 rounded-full bg-[#16111F]"
                   aria-hidden="true"
                 />
                 Source: Unit 3, p.14
               </span>
-              <span className="text-xs font-medium text-[#4B5563]">
+              <span className="text-[13px] font-medium text-[#4B4458]">
                 Verified against your uploaded page
               </span>
             </div>

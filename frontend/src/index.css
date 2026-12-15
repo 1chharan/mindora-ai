@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --color-canvas: #FAFAFF;
-  --color-ink: #111827;
-  --color-muted: #6B7280;
-  --color-brand: #5B4BFF;
-  --color-accent: #14B8A6;
-  --color-night: #0F0B2E;
+  --font-heading: "Fraunces Variable", Georgia, serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-body);
+  --color-purple-deep: #4C1D95;
+  --color-purple: #7C3AED;
+  --color-lavender: #F5F0FF;
+  --color-gold: #F5B301;
+  --color-gold-soft: #FFF4CC;
+  --color-white: #FFFFFF;
+  --color-black: #0B0714;
+  --color-text: #16111F;
+  --color-text-muted: #5B556B;
+}
+
+:root {
+  --font-heading: "Fraunces Variable", Georgia, serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --purple-deep: #4C1D95;
+  --purple: #7C3AED;
+  --lavender: #F5F0FF;
+  --gold: #F5B301;
+  --gold-soft: #FFF4CC;
+  --white: #FFFFFF;
+  --black: #0B0714;
+  --text: #16111F;
+  --text-muted: #5B556B;
 }
 
 @layer base {
   html {
-    font-family: var(--font-sans);
-    background-color: #FAFAFF;
-    color: #111827;
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    background-color: #FFFFFF;
+    color: #16111F;
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
     overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
   }
 
   a:focus-visible,
@@ -29,7 +66,7 @@
   select:focus-visible,
   textarea:focus-visible,
   summary:focus-visible {
-    outline: 2px solid #5B4BFF;
+    outline: 2px solid #7C3AED;
     outline-offset: 2px;
   }
 }
